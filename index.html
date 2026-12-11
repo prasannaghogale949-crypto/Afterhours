@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- Security: the browser may only run our own scripts/styles and talk to our own Supabase project.
+       If you ever change the Supabase project URL, update connect-src here AND in js/config.js. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; connect-src https://piumdesraxbsnpbdiesy.supabase.co; frame-src https://challenges.cloudflare.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Afterhours</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ───────── Login / Signup ───────── -->
+<section id="auth" class="wrap auth">
+  <div class="card">
+    <div class="brand">Afterhours<span class="accent">.</span></div>
+    <p class="muted">A little space to express yourself. Stay anonymous.</p>
+
+    <div id="loginPane">
+      <h1>Welcome back.</h1>
+      <form id="loginForm">
+        <div class="field"><label for="lu">Anonymous username</label><input id="lu" required maxlength="24" autocomplete="username"></div>
+        <div class="field"><label for="lp">Password</label><input id="lp" type="password" required autocomplete="current-password"></div>
+        <div id="loginCaptcha" class="captcha-box" aria-label="Security verification"></div>
+        <button class="btn primary">Log in</button>
+      </form>
+      <p class="muted">New here? <button type="button" class="link" id="toSignup">Create an account</button></p>
+    </div>
+
+    <div id="signupPane" class="hidden">
+      <h1>Find your voice.</h1>
+      <form id="signupForm">
+        <div class="field"><label for="su">Username (3–24 letters, numbers or _)</label><input id="su" required pattern="[A-Za-z0-9_]{3,24}" autocomplete="off"></div>
+        <div class="field"><label for="sp">Password (8+ characters)</label><input id="sp" type="password" required minlength="8" autocomplete="new-password"></div>
+        <div class="field"><label for="sc">Confirm password</label><input id="sc" type="password" required autocomplete="new-password"></div>
+        <div class="notice">Answer all three college verification questions.</div>
+        <div id="questions">Loading questions…</div>
+        <div id="signupCaptcha" class="captcha-box" aria-label="Security verification"></div>
+        <button type="submit" class="btn primary" id="signupButton">Create account</button>
+      </form>
+      <p class="muted">Already registered? <button type="button" class="link" id="toLogin">Log in</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── Main app ───────── -->
+<div id="app" class="wrap hidden">
+  <header class="top">
+    <div>
+      <div class="brand">Afterhours<span class="accent">.</span></div>
+      <div class="muted small">A little space to express yourself. Stay anonymous.</div>
+    </div>
+    <nav>
+      <button data-page="home" class="active">Home</button>
+      <button data-page="write">Write</button>
+      <button data-page="leaderboard">Leaderboard</button>
+      <button data-page="updates">Updates</button>
+      <button data-page="profile">My profile</button>
+      <button data-page="moderation" id="modNav" class="hidden">Moderation</button>
+      <button id="logout">Log out</button>
+    </nav>
+  </header>
+
+  <section id="home">
+    <div class="layout">
+      <div>
+        <div class="between"><h1>The latest thoughts</h1><button class="btn primary" data-go="write">＋ Write a post</button></div>
+        <div id="feed"></div>
+      </div>
+      <aside>
+        <div class="card"><h2>A quiet corner.</h2><p class="muted">Share honestly. Respect others. Keep personal information private.</p><span class="chip">Anonymous community</span></div>
+        <div class="card"><h2>This week</h2><div id="miniBoard"></div></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="write" class="hidden">
+    <div class="card">
+      <h1 id="writeHeading">Write something.</h1>
+      <form id="blogForm">
+        <input id="editId" type="hidden">
+        <div class="field"><label for="title">Title</label><input id="title" maxlength="120" required></div>
+        <div class="field"><label for="category">Category</label><select id="category"></select></div>
+        <div class="field"><label for="content">Your words</label><textarea id="content" maxlength="12000" required></textarea></div>
+        <button class="btn primary">Publish</button>
+        <button type="button" class="btn" id="cancelEdit">Cancel</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="leaderboard" class="hidden">
+    <div class="card"><h1>Weekly voices</h1><p class="muted">Good stars received in the last seven days.</p><div id="board"></div></div>
+  </section>
+
+  <section id="updates" class="hidden">
+    <div class="card">
+      <h1>Updates &amp; questions</h1>
+      <p class="muted">Announcements and questions posted by Afterhours moderators.</p>
+      <div id="updatesList"></div>
+      <div id="moderatorUpdateForm" class="hidden">
+        <h2>Post an update or question</h2>
+        <form id="updateForm">
+          <div class="field"><label for="updateKind">Post type</label>
+            <select id="updateKind"><option value="announcement">Announcement</option><option value="question">Question for the community</option></select></div>
+          <div class="field"><label for="updateTitle">Title</label><input id="updateTitle" maxlength="100" required></div>
+          <div class="field"><label for="updateDetails">Details</label><textarea id="updateDetails" maxlength="1000" required></textarea></div>
+          <div class="field"><label for="updateWhen">Show as upcoming (optional)</label><input id="updateWhen" type="datetime-local">
+            <span class="muted small">Leave blank to show it as posted now. Scheduled items are visible to members as upcoming.</span></div>
+          <button class="btn primary">Post</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="profile" class="hidden">
+    <div class="card"><h1>Your corner</h1><div id="profileInfo"></div><h2>Your posts</h2><div id="ownPosts"></div></div>
+  </section>
+
+  <section id="moderation" class="hidden">
+    <div class="card"><h1>Community review</h1><p class="muted">Bad stars never remove a post. Review reports fairly.</p><div id="reports"></div></div>
+  </section>
+
+  <p class="muted small footer">Afterhours · Write freely, read kindly.</p>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/vendor/supabase.js"></script>
+<script id="turnstileApi" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

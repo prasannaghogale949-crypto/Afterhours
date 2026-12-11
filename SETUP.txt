@@ -1,0 +1,16 @@
+AFTERHOURS — TURNSTILE INTEGRATION
+
+1. In js/config.js, replace PASTE_YOUR_TURNSTILE_SITE_KEY_HERE with your Cloudflare Turnstile SITE KEY.
+   Do not put the Turnstile SECRET KEY in this folder or any frontend file.
+2. Keep the Supabase CAPTCHA provider set to Cloudflare Turnstile and keep its SECRET KEY only in Supabase.
+3. In Cloudflare Turnstile, allow your exact Netlify production hostname. Add localhost only if you will test locally.
+4. Deploy the contents of this folder as the site publish directory, preserving the folder structure:
+   index.html
+   css/style.css
+   js/app.js
+   js/config.js
+   js/vendor/supabase.js
+5. Test login and signup while the site is still private/offline if possible. Each form now requires a fresh Turnstile token.
+
+This bundle changes only the CAPTCHA integration and the CSP allowlist needed for Turnstile.
+It does not audit or fix database RLS policies, RPC permissions, or rate limits.
