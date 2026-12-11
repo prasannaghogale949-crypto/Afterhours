@@ -6,7 +6,7 @@ export const CONFIG = {
   SUPABASE_URL: "https://piumdesraxbsnpbdiesy.supabase.co",
   SUPABASE_KEY: "sb_publishable_msug3e0bacX5n9igLm_WsA_MELM7FuD",
   // Replace this placeholder with your Cloudflare Turnstile SITE KEY (public key only).
-  TURNSTILE_SITE_KEY: "PASTE_YOUR_TURNSTILE_SITE_KEY_HERE",
+  TURNSTILE_SITE_KEY: "0x4AAAAAAGq55nyr22h3uMpU",
 
   EMAIL_DOMAIN: "afterhours.invalid",   // fake internal email suffix for usernames
   QUESTION_COUNT: 3,                    // must match what get_signup_questions returns
