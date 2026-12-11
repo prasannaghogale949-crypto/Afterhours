@@ -4,7 +4,7 @@
 // NEVER put a service_role / secret key anywhere in this project.
 export const CONFIG = {
   SUPABASE_URL: "https://piumdesraxbsnpbdiesy.supabase.co",
-  SUPABASE_KEY: "sb_publishable_msug3e0bacX5n9igLm_WsA_MELM7FuD",
+  SUPABASE_KEY: "sb_publishable_9ethYpYr-NVb-0YzO2Lr7Q_unyvQ5ZL",
   // Replace this placeholder with your Cloudflare Turnstile SITE KEY (public key only).
   TURNSTILE_SITE_KEY: "0x4AAAAAAGq55nyr22h3uMpU",
 
