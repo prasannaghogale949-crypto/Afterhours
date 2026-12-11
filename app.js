@@ -20,7 +20,7 @@ const turnstileReady = new Promise((resolve, reject) => {
 
 async function mountCaptcha(pane) {
   const key = CONFIG.TURNSTILE_SITE_KEY;
-  if (!key || key === "0x4AAAAAAGq55nyr22h3uMpU") {
+  if (!key) {
     say("Turnstile Site Key is not configured yet.");
     return;
   }
